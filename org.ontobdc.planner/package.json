@@ -1,0 +1,7 @@
+{
+  "name": "@addon/org.ontobdc.planner",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The Planner addon: the left menu tab of the schedule and the contexts of the time of a container."
+}

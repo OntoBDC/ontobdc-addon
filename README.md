@@ -7,10 +7,11 @@ Add-ons for [OntoBDC dDock](https://github.com/EliasMPJunior/ontobdc-ddock), the
 | Add-on | npm package | What it adds |
 | --- | --- | --- |
 | `org.ontobdc.annotation` | `@addon/org.ontobdc.annotation` | Left-menu tab **Annotations**. |
+| `org.ontobdc.planner` | `@addon/org.ontobdc.planner` | Left-menu tab **Planner**, with the groups **Schedule** and **Contexts**. |
 | `org.ontobdc.productivity` | `@addon/org.ontobdc.productivity` | Left-menu tab **Productivity**. |
 | `org.ontobdc.social` | `@addon/org.ontobdc.social` | Left-menu tabs **Social** and **Imported conversations**, plus a WhatsApp ontology and the Python machines that import and suggest. |
 
-UI strings for the three menu add-ons are in `ddock/plugin/i18n/locale/` for `en`, `pt-BR`, and `es-ES`.
+UI strings for the four menu add-ons are in `ddock/plugin/i18n/locale/` for `en`, `pt-BR`, and `es-ES`.
 
 ## Annotations
 

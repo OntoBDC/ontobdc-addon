@@ -1,0 +1,2 @@
+/* The groups of the Planner panel: the body of a group that has nothing to list says so. */
+.planner-group-body .tree-empty { margin: 0; padding: 6px 12px; color: var(--text-muted); }
