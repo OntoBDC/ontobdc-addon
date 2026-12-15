@@ -1,0 +1,50 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/individual/planner.ttl#> .
+@prefix code: <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pko: <https://w3id.org/pko#> .
+@prefix pplan: <http://purl.org/net/p-plan#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/individual/planner.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl> ;
+    rdfs:label "Planner Individuals"@en ,
+        "Indivíduos do Planner"@pt-br ;
+    dcterms:description
+        "The procedures of the Planner addon."@en ,
+        "Os procedimentos do addon Planner."@pt-br .
+
+#################################################################
+# Procedure: calculate the free time
+#################################################################
+#
+# It executes a capability that exists as code in the Planner addon; the procedure target is the id of that capability.
+# The days it looks at are given in the parameter --days, which the job passes to the capability as its input days.
+#
+
+:CalculateFreeTime
+    rdf:type obdc:Procedure ;
+    dcterms:identifier "calculate_free_time" ;
+    rdfs:label "Calculate the free time"@en ,
+        "Calcular o horário livre"@pt-br ;
+    dcterms:description
+        "Calculate, day by day, the time free for appointments in the next days, from the contexts, their windows and the appointments of the container. The number of days is given in the parameter --days."@en ,
+        "Calcular, dia a dia, o horário livre para compromissos nos próximos dias, a partir dos contextos, de suas janelas e dos compromissos do container. O número de dias é dado no parâmetro --days."@pt-br ;
+    pko:hasProcedureType code:CapabilityRun ;
+    pko:hasProcedureTarget "org.ontobdc.planner.plugin.capability.transformation.target.free_time_calculated" ;
+    obdc:hasRequiredInputVar :DaysVariable .
+
+# The parameter the job is created with: --days. Without it, the job is not created.
+:DaysVariable
+    rdf:type pplan:Variable ;
+    dcterms:identifier "days" ;
+    rdfs:label "Days"@en ,
+        "Dias"@pt-br ;
+    dcterms:description
+        "How many days, from today, the free time is calculated for."@en ,
+        "Para quantos dias, a partir de hoje, o horário livre é calculado."@pt-br .

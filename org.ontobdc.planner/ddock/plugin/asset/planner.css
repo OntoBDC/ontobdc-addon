@@ -1,2 +1,18 @@
 /* The groups of the Planner panel: the body of a group that has nothing to list says so. */
 .planner-group-body .tree-empty { margin: 0; padding: 6px 12px; color: var(--text-muted); }
+
+/* The availability: a heading for each day with the free stretches below it, in the rows of the other groups. */
+.planner-availability { display: flex; flex-direction: column; }
+.planner-day { margin: 0; padding: 4px 10px 2px 26px; font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.planner-slot { cursor: default; }
+.planner-slot:hover { background: transparent; }
+.planner-error { color: var(--text-error); }
+.planner-availability .history-day.saved.selected { box-shadow: 0 0 0 1px var(--surface), 0 0 0 2px var(--text-link); }
+
+/* The tab of a day: a timeline from 00:00 to 24:00 with a band for each free stretch, a color for each context. */
+.planner-day-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 12px; color: var(--text-muted); }
+.planner-day-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: hsl(var(--band-hue) 55% 50% / .7); vertical-align: middle; }
+.planner-day-timeline { position: relative; margin: 0 0 16px 52px; border-left: 1px solid var(--border-strong); }
+.planner-day-hour { position: absolute; left: -52px; right: 0; border-top: 1px solid var(--border); font-size: 11px; line-height: 1; color: var(--text-muted); }
+/* The stretches that overlap are moved to the side, each lane a little more than the one under it, and are not opaque: the one below shows through. */
+.planner-day-band { position: absolute; left: calc(var(--lane) * var(--lane-offset)); right: 8px; z-index: calc(var(--lane) + 1); box-sizing: border-box; overflow: hidden; padding: 2px 8px; border: 1px solid hsl(var(--band-hue) 60% 62%); border-radius: 4px; background: hsl(var(--band-hue) 55% 50% / .55); color: var(--text-strong); font-size: 11px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }

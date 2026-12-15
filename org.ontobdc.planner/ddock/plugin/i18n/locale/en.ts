@@ -9,8 +9,16 @@ export const en = {
   'planner.empty': 'Open a container to plan its time',
   'planner.group.schedule': 'Schedule',
   'planner.group.contexts': 'Contexts',
+  'planner.group.actions': 'Actions of {group}',
+  'planner.group.availability': 'Availability',
   'planner.schedule.empty': 'Nothing scheduled yet',
   'planner.contexts.empty': 'No contexts yet',
+  'planner.availability.empty': 'No free time to show yet',
+  'planner.day.kind': 'Availability',
+  'planner.day.empty': 'No free time on this day',
+  'planner.day.waiting': 'Working out the free time…',
+  'planner.day.on_site': 'On site',
+  'planner.day.remote': 'Remote',
 };
 
 declare module '@/ontobdc/shared/plugin/i18n' {
