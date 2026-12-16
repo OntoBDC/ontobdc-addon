@@ -32,7 +32,7 @@ export class OnAnnotationsItemDeleteConfirmed {
   }
 
   /**
-   * Runs `ontobdc annotate --guid <id> --delete`. When it worked, publishes
+   * Runs `ontobdc container --entity <id> --delete`, which removes the annotation as it removes any entity of the container. When it worked, publishes
    * `presentation.annotations.item.deleted`, which has the annotations read
    * again; when it did not, `presentation.annotations.item.delete.failed` with
    * the reason.
@@ -43,7 +43,7 @@ export class OnAnnotationsItemDeleteConfirmed {
 
     try {
       if (ContainerRepository.getInstance().get()?.access !== 'readwrite') throw new Error(translate('container.readOnly'));
-      await requestCommand(`ontobdc annotate --guid ${quoted(id)} --delete`, SOURCE);
+      await requestCommand(`ontobdc container --entity ${quoted(id)} --delete`, SOURCE);
     } catch (error) {
       eventBus.publish('presentation.annotations.item.delete.failed', SOURCE, { id, message: error instanceof Error ? error.message : String(error) });
       return;
