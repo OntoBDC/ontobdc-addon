@@ -1,0 +1,83 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/individual/presentation.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix panel: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/individual/presentation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> ;
+    rdfs:label "Planner Presentation"@en ,
+        "Apresentação do Planner"@pt-br ;
+    dcterms:description
+        "The dock addon, panels, menu and groups of the Planner addon."@en ,
+        "O addon do dock, os painéis, o menu e os grupos do addon Planner."@pt-br .
+
+#################################################################
+# Dock addon
+#################################################################
+
+:org_ontobdc_plannerAddon
+    rdf:type owl:NamedIndividual , feat:DockAddon ;
+    feat:addonIdentifier "org.ontobdc.planner" ;
+    rdfs:label "Planner"@en ,
+        "Planner"@pt-br .
+
+#################################################################
+# Groups of the Planner panel
+#################################################################
+
+:PlannerScheduleGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "schedule" ;
+    feat:groupOf :PlannerPanel ;
+    rdfs:label "Schedule"@en ,
+        "Agenda"@pt-br .
+
+:PlannerContextsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "contexts" ;
+    feat:groupOf :PlannerPanel ;
+    rdfs:label "Contexts"@en ,
+        "Contextos"@pt-br .
+
+:PlannerAvailabilityGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "availability" ;
+    feat:groupOf :PlannerPanel ;
+    rdfs:label "Availability"@en ,
+        "Disponibilidade"@pt-br .
+
+#################################################################
+# Panels
+#################################################################
+
+# The activity-bar menu plugin/menu/planner.ts mounts this panel in #explorer-host.
+:PlannerPanel
+    rdf:type owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "planner" ;
+    feat:menuIdentifier "planner" ;
+    feat:hostedIn panel:LeftPane ;
+    feat:providedBy :org_ontobdc_plannerAddon ;
+    feat:hasGroup :PlannerScheduleGroup , :PlannerContextsGroup , :PlannerAvailabilityGroup ;
+    rdfs:label "Planner"@en ,
+        "Planner"@pt-br ;
+    dcterms:description
+        "The schedule, the contexts and the availability of the container, in the left pane."@en ,
+        "A agenda, os contextos e a disponibilidade do container, no painel esquerdo."@pt-br .
+
+# Clicking a day of the availability opens this tab on the main surface. It has no activity-bar menu.
+:PlannerDayPanel
+    rdf:type owl:NamedIndividual , feat:TabPanel ;
+    feat:componentName "planner_day" ;
+    feat:hostedIn panel:MainSurface ;
+    feat:providedBy :org_ontobdc_plannerAddon ;
+    rdfs:label "Planner day"@en ,
+        "Dia do Planner"@pt-br ;
+    dcterms:description
+        "A day of the availability, as a timeline of the free stretches."@en ,
+        "Um dia da disponibilidade, como uma linha do tempo dos trechos livres."@pt-br .

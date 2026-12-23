@@ -9,9 +9,10 @@ Add-ons for [OntoBDC dDock](https://github.com/EliasMPJunior/ontobdc-ddock), the
 | `org.ontobdc.annotation` | `@addon/org.ontobdc.annotation` | Left-menu tab **Annotations**. |
 | `org.ontobdc.planner` | `@addon/org.ontobdc.planner` | Left-menu tab **Planner**, with the groups **Schedule**, **Contexts** and **Availability**. |
 | `org.ontobdc.productivity` | `@addon/org.ontobdc.productivity` | Left-menu tab **Productivity**. |
+| `org.ontobdc.shop` | `@addon/org.ontobdc.shop` | Left-menu tab **Shop**, with the groups **Quoted**, **Bought** and **Wished**. |
 | `org.ontobdc.social` | `@addon/org.ontobdc.social` | Left-menu tabs **Social** and **Imported conversations**, plus a WhatsApp ontology and the Python machines that import and suggest. |
 
-UI strings for the four menu add-ons are in `ddock/plugin/i18n/locale/` for `en`, `pt-BR`, and `es-ES`.
+UI strings for the five menu add-ons are in `ddock/plugin/i18n/locale/` for `en`, `pt-BR`, and `es-ES`.
 
 ## Annotations
 
@@ -68,6 +69,12 @@ The result is the days that have free time, each with its slots (`start` and `en
 ontobdc container --entity context --tree
 ```
 
+## Shop
+
+Accordion groups, in order: **Quoted**, **Bought**, **Wished**. Their entities are in the `shop` ontology of `brasidatacenter`: `quotation`, `purchase` and `wish`.
+
+A quotation states its price, currency and seller, and may state the wish it answers. A purchase states its price, currency, seller and date, and may state the quotation it accepted. An item opens into what it is related to: a wish into its quotations, a quotation into its wish and its purchases, a purchase into its quotation. Sort is by title, double-click opens the entity, and the group menu creates one through the generic new-entity flow.
+
 ## Productivity
 
 Accordion groups, in order: **Tasks**, **Goals**, **Milestones**, **Work Streams**, **History**.
@@ -88,7 +95,7 @@ ontobdc context --entity <type> --inspect
 
 ## Social
 
-**Social** lists conversations, social groups, and people. Each row opens into the entities it is related to: a group into its conversations (`has_conversation`) and people (`membership`); a person into conversations (`participates`) and groups; a conversation into its people. Sort is by title. The group menu creates an entity of that type. Double-click opens it.
+**Social** lists conversations, social groups, people, and URLs (`uniform_resource_locator`: a title, an address and a description). Each row opens into the entities it is related to: a group into its conversations (`has_conversation`) and people (`membership`); a person into conversations (`participates`) and groups; a conversation into its people. A URL has nothing below it. Sort is by title. The group menu creates an entity of that type. Double-click opens it.
 
 **Imported conversations** lists WhatsApp conversation records. The import creates them; the panel has no create action.
 
@@ -137,10 +144,12 @@ An add-on reaches the host through dDock's plugin, event, and capability convent
 <add-on>/
 ├── system.obdc      scope: addon
 ├── package.json     name (@addon/<id>), version, npm dependencies
-└── ddock/           TypeScript: adapter / domain / plugin, same layout as dDock
+├── ddock/           TypeScript: adapter / domain / plugin, same layout as dDock
+└── ontology/individual/presentation.ttl
+                     DockAddon, panels, menus and groups of the add-on
 ```
 
-`org.ontobdc.social` also has `ontobdc/` (Python that runs in the dDock runtime) and `ontology/individual/whatsapp.ttl`.
+`org.ontobdc.planner` also has `ontology/individual/planner.ttl`. `org.ontobdc.social` also has `ontobdc/` (Python that runs in the dDock runtime) and `ontology/individual/whatsapp.ttl`.
 
 ## Related repositories
 
