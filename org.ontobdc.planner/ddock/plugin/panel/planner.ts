@@ -14,6 +14,7 @@ import type { Mountable } from '@/ontobdc/shared/adapter/view';
 import type { EntityGroup, EntityItem, EntityTreeNode } from '@/ontobdc/shared/domain/model/entity';
 import type { DayEntry } from '@/ontobdc/shared/domain/model/history';
 import { applyTranslations, getLocale, onLocaleChange, translate, type MessageKey } from '@/ontobdc/shared/plugin/i18n';
+import { refreshAction } from '@/ontobdc/shared/adapter/refresh-action';
 
 const SOURCE = 'planner';
 
@@ -247,30 +248,28 @@ export default function makePlanner(): Mountable {
       label.textContent = name;
       summary.appendChild(label);
 
-      // The menu of the group: New, an entity of the type the group lists, by the generic flow of the database.
+      // The menu of the group: New, an entity of the type the group lists, by the generic flow of the database, and Refresh.
       const entityType = group.entityType;
-      if (entityType) {
-        const more = document.createElement('button');
-        more.type = 'button';
-        more.className = 'tree-group-more planner-group-more';
-        more.dataset.group = group.id;
-        more.setAttribute('aria-label', translate('planner.group.actions', { group: name }));
-        more.addEventListener('click', (event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          if (moreMenu.isOpen()) { moreMenu.close(); return; }
-          moreMenu.show(more, [
-            {
-              id: 'new',
-              label: translate('database.menu.new'),
-              icon: NEW_ICON,
-              disabledReason: writable() ? undefined : translate('container.readOnly'),
-              run: () => eventBus.publish('presentation.entity.new.requested', SOURCE, { entityType }),
-            },
-          ]);
-        });
-        summary.appendChild(more);
-      }
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'tree-group-more planner-group-more';
+      more.dataset.group = group.id;
+      more.setAttribute('aria-label', translate('planner.group.actions', { group: name }));
+      more.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (moreMenu.isOpen()) { moreMenu.close(); return; }
+        // A group that lists no type of its own has nothing to make.
+        const create = entityType ? [{
+          id: 'new',
+          label: translate('database.menu.new'),
+          icon: NEW_ICON,
+          disabledReason: writable() ? undefined : translate('container.readOnly'),
+          run: () => eventBus.publish('presentation.entity.new.requested', SOURCE, { entityType }),
+        }] : [];
+        moreMenu.show(more, [...create, refreshAction(SOURCE)]);
+      });
+      summary.appendChild(more);
       summary.addEventListener('click', (event) => {
         event.preventDefault();
         if (section.open) return;

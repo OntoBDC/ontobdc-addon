@@ -1,0 +1,61 @@
+statechart:
+  name: FinanceReversal
+  label:
+    en: "Finance Reversal"
+    pt-br: "Estorno Financeiro"
+  description:
+    en: "Reverse a transaction with the opposite one, keeping the history, and open again what it had settled."
+    pt-br: "Estorna uma transação com a transação contrária, mantendo o histórico, e reabre o que ela tinha baixado."
+
+  root state:
+    name: finance_reversal
+    initial: undefined
+
+    states:
+      - name: undefined
+        label:
+          en: "Undefined"
+          pt-br: "Indefinido"
+        description:
+          en: "Initial state."
+          pt-br: "Estado inicial."
+        transitions:
+          - target: reversal_confirmed
+            guard: handler.can_transit_to(to_state = FinanceReversalProcessStatePort.REVERSAL_CONFIRMED)
+            action: handler.perform_state_transition(to_state = FinanceReversalProcessStatePort.REVERSAL_CONFIRMED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceReversalProcessStatePort.UNDEFINED, to_state = FinanceReversalProcessStatePort.REVERSAL_CONFIRMED)
+      - name: reversal_confirmed
+        label:
+          en: "Reversal Confirmed"
+          pt-br: "Estorno Confirmado"
+        description:
+          en: "The person confirmed the reversal and its date, and the transaction was not reversed yet."
+          pt-br: "A pessoa confirmou o estorno e a data, e a transação ainda não foi estornada."
+        transitions:
+          - target: reversal_recorded
+            guard: handler.can_transit_to(to_state = FinanceReversalProcessStatePort.REVERSAL_RECORDED)
+            action: handler.perform_state_transition(to_state = FinanceReversalProcessStatePort.REVERSAL_RECORDED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceReversalProcessStatePort.REVERSAL_CONFIRMED, to_state = FinanceReversalProcessStatePort.REVERSAL_RECORDED)
+      - name: reversal_recorded
+        label:
+          en: "Reversal Recorded"
+          pt-br: "Estorno Registrado"
+        description:
+          en: "The opposite transaction is in the container."
+          pt-br: "A transação contrária está no container."
+        transitions:
+          - target: entry_reopened
+            guard: handler.can_transit_to(to_state = FinanceReversalProcessStatePort.ENTRY_REOPENED)
+            action: handler.perform_state_transition(to_state = FinanceReversalProcessStatePort.ENTRY_REOPENED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceReversalProcessStatePort.REVERSAL_RECORDED, to_state = FinanceReversalProcessStatePort.ENTRY_REOPENED)
+      - name: entry_reopened
+        type: final
+        label:
+          en: "Entry Reopened"
+          pt-br: "Lançamento Reaberto"
+        description:
+          en: "The entry the payment had settled is open again; when this cannot be written, the reversal is removed."
+          pt-br: "O lançamento que o pagamento tinha baixado está em aberto de novo; quando não dá para gravar, o estorno é removido."

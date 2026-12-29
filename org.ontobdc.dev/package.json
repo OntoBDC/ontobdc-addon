@@ -1,0 +1,7 @@
+{
+  "name": "@addon/org.ontobdc.dev",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The Dev addon of OntoBDC dDock."
+}

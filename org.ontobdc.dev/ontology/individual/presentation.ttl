@@ -1,0 +1,57 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.dev/ontology/individual/presentation.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix panel: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.dev/ontology/individual/presentation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> ;
+    rdfs:label "Dev Presentation"@en ,
+        "Apresentação do Dev"@pt-br ;
+    dcterms:description
+        "The dock addon, panel, menu and groups of the Dev addon."@en ,
+        "O addon do dock, o painel, o menu e os grupos do addon Dev."@pt-br .
+
+#################################################################
+# Dock addon
+#################################################################
+
+:org_ontobdc_devAddon
+    rdf:type owl:NamedIndividual , feat:DockAddon ;
+    feat:addonIdentifier "org.ontobdc.dev" ;
+    rdfs:label "Development"@en ,
+        "Desenvolvimento"@pt-br .
+
+#################################################################
+# Groups of the Dev panel
+#################################################################
+
+:DevApplicationsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "applications" ;
+    feat:groupOf :DevPanel ;
+    rdfs:label "Applications"@en ,
+        "Aplicações"@pt-br .
+
+#################################################################
+# Panels
+#################################################################
+
+# The activity-bar menu plugin/menu/dev.ts mounts this panel in #explorer-host.
+:DevPanel
+    rdf:type owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "dev" ;
+    feat:menuIdentifier "dev" ;
+    feat:hostedIn panel:LeftPane ;
+    feat:providedBy :org_ontobdc_devAddon ;
+    feat:hasGroup :DevApplicationsGroup ;
+    rdfs:label "Development"@en ,
+        "Desenvolvimento"@pt-br ;
+    dcterms:description
+        "The applications, in the left pane."@en ,
+        "As aplicações, no painel esquerdo."@pt-br .

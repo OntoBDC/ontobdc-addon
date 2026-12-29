@@ -1,0 +1,103 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.health/ontology/individual/presentation.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix panel: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.health/ontology/individual/presentation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> ;
+    rdfs:label "Health Presentation"@en ,
+        "Apresentação da Saúde"@pt-br ,
+        "Presentación de Salud"@es ;
+    dcterms:description
+        "The dock addon, panel, menu and groups of the Health addon."@en ,
+        "O addon do dock, o painel, o menu e os grupos do addon de Saúde."@pt-br ,
+        "El addon del dock, el panel, el menú y los grupos del addon de Salud."@es .
+
+#################################################################
+# Dock addon
+#################################################################
+
+:org_ontobdc_healthAddon
+    rdf:type owl:NamedIndividual , feat:DockAddon ;
+    feat:addonIdentifier "org.ontobdc.health" ;
+    rdfs:label "Health"@en ,
+        "Saúde"@pt-br ,
+        "Salud"@es .
+
+#################################################################
+# Groups of the Health panel
+#################################################################
+
+:HealthPatientsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "patients" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Patients"@en ,
+        "Pacientes"@pt-br ,
+        "Pacientes"@es .
+
+:HealthAppointmentsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "appointments" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Appointments"@en ,
+        "Agenda"@pt-br ,
+        "Citas"@es .
+
+:HealthEncountersGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "encounters" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Clinical records"@en ,
+        "Prontuários"@pt-br ,
+        "Historias clínicas"@es .
+
+:HealthExamsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "exams" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Exams & reports"@en ,
+        "Exames e laudos"@pt-br ,
+        "Exámenes e informes"@es .
+
+:HealthPrescriptionsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "prescriptions" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Prescriptions"@en ,
+        "Receitas"@pt-br ,
+        "Recetas"@es .
+
+:HealthPractitionersGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "practitioners" ;
+    feat:groupOf :HealthPanel ;
+    rdfs:label "Practitioners"@en ,
+        "Profissionais"@pt-br ,
+        "Profesionales"@es .
+
+#################################################################
+# Panels
+#################################################################
+
+# The activity-bar menu plugin/menu/health.ts mounts this panel in #explorer-host.
+:HealthPanel
+    rdf:type owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "health" ;
+    feat:menuIdentifier "health" ;
+    feat:hostedIn panel:LeftPane ;
+    feat:providedBy :org_ontobdc_healthAddon ;
+    feat:hasGroup :HealthPatientsGroup , :HealthAppointmentsGroup , :HealthEncountersGroup , :HealthExamsGroup , :HealthPrescriptionsGroup , :HealthPractitionersGroup ;
+    rdfs:label "Health"@en ,
+        "Saúde"@pt-br ,
+        "Salud"@es ;
+    dcterms:description
+        "The patients, appointments, clinical records, exams and reports, prescriptions and practitioners of the container, in the left pane."@en ,
+        "Os pacientes, a agenda, os prontuários, os exames e laudos, as receitas e os profissionais do container, no painel esquerdo."@pt-br ,
+        "Los pacientes, las citas, las historias clínicas, los exámenes e informes, las recetas y los profesionales del contenedor, en el panel izquierdo."@es .

@@ -1,0 +1,7 @@
+{
+  "name": "@addon/org.ontobdc.shop",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The Shop addon: the left menu tab of what was quoted, what was bought and what is wished in a container."
+}

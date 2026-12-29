@@ -1,0 +1,48 @@
+statechart:
+  name: FinanceInstallment
+  label:
+    en: "Finance Installment Purchase"
+    pt-br: "Compra Parcelada"
+  description:
+    en: "Create the payables of an installment purchase: all of them, or none."
+    pt-br: "Cria as contas a pagar de uma compra parcelada: todas, ou nenhuma."
+
+  root state:
+    name: finance_installment
+    initial: undefined
+
+    states:
+      - name: undefined
+        label:
+          en: "Undefined"
+          pt-br: "Indefinido"
+        description:
+          en: "Initial state."
+          pt-br: "Estado inicial."
+        transitions:
+          - target: installment_planned
+            guard: handler.can_transit_to(to_state = FinanceInstallmentProcessStatePort.INSTALLMENT_PLANNED)
+            action: handler.perform_state_transition(to_state = FinanceInstallmentProcessStatePort.INSTALLMENT_PLANNED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceInstallmentProcessStatePort.UNDEFINED, to_state = FinanceInstallmentProcessStatePort.INSTALLMENT_PLANNED)
+      - name: installment_planned
+        label:
+          en: "Installment Planned"
+          pt-br: "Parcelamento Definido"
+        description:
+          en: "The person said the purchase, and the amount and the due date of each installment are known."
+          pt-br: "A pessoa disse a compra, e o valor e o vencimento de cada parcela são conhecidos."
+        transitions:
+          - target: installments_recorded
+            guard: handler.can_transit_to(to_state = FinanceInstallmentProcessStatePort.INSTALLMENTS_RECORDED)
+            action: handler.perform_state_transition(to_state = FinanceInstallmentProcessStatePort.INSTALLMENTS_RECORDED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceInstallmentProcessStatePort.INSTALLMENT_PLANNED, to_state = FinanceInstallmentProcessStatePort.INSTALLMENTS_RECORDED)
+      - name: installments_recorded
+        type: final
+        label:
+          en: "Installments Recorded"
+          pt-br: "Parcelas Registradas"
+        description:
+          en: "Every installment is in the container; when one cannot be written, the ones written are removed."
+          pt-br: "Todas as parcelas estão no container; quando uma não grava, as gravadas são removidas."

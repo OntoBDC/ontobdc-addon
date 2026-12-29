@@ -1,0 +1,71 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.shop/ontology/individual/presentation.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix panel: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.shop/ontology/individual/presentation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> ;
+    rdfs:label "Shop Presentation"@en ,
+        "Apresentação da Shop"@pt-br ;
+    dcterms:description
+        "The dock addon, panel, menu and groups of the Shop addon."@en ,
+        "O addon do dock, o painel, o menu e os grupos do addon Shop."@pt-br .
+
+#################################################################
+# Dock addon
+#################################################################
+
+:org_ontobdc_shopAddon
+    rdf:type owl:NamedIndividual , feat:DockAddon ;
+    feat:addonIdentifier "org.ontobdc.shop" ;
+    rdfs:label "Shop"@en ,
+        "Shop"@pt-br .
+
+#################################################################
+# Groups of the Shop panel
+#################################################################
+
+:ShopQuotedGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "quoted" ;
+    feat:groupOf :ShopPanel ;
+    rdfs:label "Quoted"@en ,
+        "Cotados"@pt-br .
+
+:ShopBoughtGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "bought" ;
+    feat:groupOf :ShopPanel ;
+    rdfs:label "Bought"@en ,
+        "Comprados"@pt-br .
+
+:ShopWishedGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "wished" ;
+    feat:groupOf :ShopPanel ;
+    rdfs:label "Wished"@en ,
+        "Desejados"@pt-br .
+
+#################################################################
+# Panels
+#################################################################
+
+# The activity-bar menu plugin/menu/shop.ts mounts this panel in #explorer-host.
+:ShopPanel
+    rdf:type owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "shop" ;
+    feat:menuIdentifier "shop" ;
+    feat:hostedIn panel:LeftPane ;
+    feat:providedBy :org_ontobdc_shopAddon ;
+    feat:hasGroup :ShopQuotedGroup , :ShopBoughtGroup , :ShopWishedGroup ;
+    rdfs:label "Shop"@en ,
+        "Shop"@pt-br ;
+    dcterms:description
+        "What was quoted, bought and wished, in the left pane."@en ,
+        "O que foi cotado, comprado e desejado, no painel esquerdo."@pt-br .

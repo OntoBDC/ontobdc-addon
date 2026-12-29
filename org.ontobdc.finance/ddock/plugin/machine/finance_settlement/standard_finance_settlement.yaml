@@ -1,0 +1,61 @@
+statechart:
+  name: FinanceSettlement
+  label:
+    en: "Finance Settlement"
+    pt-br: "Baixa Financeira"
+  description:
+    en: "Report the payment of a bill, or the receipt of a receivable: the person confirms it, the transaction is recorded and the entry is settled."
+    pt-br: "Informa o pagamento de uma conta, ou um recebimento: a pessoa confirma, a transação é registrada e o lançamento é baixado."
+
+  root state:
+    name: finance_settlement
+    initial: undefined
+
+    states:
+      - name: undefined
+        label:
+          en: "Undefined"
+          pt-br: "Indefinido"
+        description:
+          en: "Initial state."
+          pt-br: "Estado inicial."
+        transitions:
+          - target: settlement_confirmed
+            guard: handler.can_transit_to(to_state = FinanceSettlementProcessStatePort.SETTLEMENT_CONFIRMED)
+            action: handler.perform_state_transition(to_state = FinanceSettlementProcessStatePort.SETTLEMENT_CONFIRMED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceSettlementProcessStatePort.UNDEFINED, to_state = FinanceSettlementProcessStatePort.SETTLEMENT_CONFIRMED)
+      - name: settlement_confirmed
+        label:
+          en: "Settlement Confirmed"
+          pt-br: "Baixa Confirmada"
+        description:
+          en: "The person said the amount, the date, the account and the payment method, and the entry is still open."
+          pt-br: "A pessoa disse o valor, a data, a conta e a forma de pagamento, e o lançamento continua em aberto."
+        transitions:
+          - target: transaction_recorded
+            guard: handler.can_transit_to(to_state = FinanceSettlementProcessStatePort.TRANSACTION_RECORDED)
+            action: handler.perform_state_transition(to_state = FinanceSettlementProcessStatePort.TRANSACTION_RECORDED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceSettlementProcessStatePort.SETTLEMENT_CONFIRMED, to_state = FinanceSettlementProcessStatePort.TRANSACTION_RECORDED)
+      - name: transaction_recorded
+        label:
+          en: "Transaction Recorded"
+          pt-br: "Transação Registrada"
+        description:
+          en: "The transaction of the settlement is in the container."
+          pt-br: "A transação da baixa está no container."
+        transitions:
+          - target: entry_settled
+            guard: handler.can_transit_to(to_state = FinanceSettlementProcessStatePort.ENTRY_SETTLED)
+            action: handler.perform_state_transition(to_state = FinanceSettlementProcessStatePort.ENTRY_SETTLED)
+            contract:
+              - after: handler.validate_state_transition(from_state = FinanceSettlementProcessStatePort.TRANSACTION_RECORDED, to_state = FinanceSettlementProcessStatePort.ENTRY_SETTLED)
+      - name: entry_settled
+        type: final
+        label:
+          en: "Entry Settled"
+          pt-br: "Lançamento Baixado"
+        description:
+          en: "The entry is settled; when this cannot be written, the transaction is removed."
+          pt-br: "O lançamento está baixado; quando não dá para gravar, a transação é removida."

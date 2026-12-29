@@ -1,0 +1,7 @@
+{
+  "name": "@addon/org.ontobdc.health",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The Health addon: the left menu tab of the patients, appointments, clinical records, exams, prescriptions and practitioners of a container."
+}

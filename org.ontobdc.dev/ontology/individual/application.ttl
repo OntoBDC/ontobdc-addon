@@ -1,0 +1,296 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.dev/ontology/individual/application.ttl#> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.dev/ontology/individual/application.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "Applications"@en ,
+        "Aplicações"@pt-br ,
+        "Aplicaciones"@es ;
+    dcterms:description "The applications, the distributions and the releases of the Dev addon: the classes and the public fields of each. It is one file because the facade of an entity of an addon is read from one file."@en ,
+        "As aplicações, as distribuições e as releases do addon Dev: as classes e os campos públicos de cada uma. É um só arquivo porque a fachada de uma entidade de addon é lida de um só arquivo."@pt-br ,
+        "Las aplicaciones, las distribuciones y las releases del addon Dev: las clases y los campos públicos de cada una. Es un solo archivo porque la fachada de una entidad de addon se lee de un solo archivo."@es .
+
+#################################################################
+# Classes
+#################################################################
+
+:Application rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:SoftwareApplication ;
+    dcterms:identifier "application" ;
+    rdfs:label "Application"@en ,
+        "Aplicação"@pt-br ,
+        "Aplicación"@es ;
+    skos:definition "A software that is developed in a repository and released in distributions."@en ,
+        "Um software desenvolvido em um repositório e lançado em distribuições."@pt-br ,
+        "Un software que se desarrolla en un repositorio y se publica en distribuciones."@es .
+
+:Distribution rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity ;
+    dcterms:identifier "distribution" ;
+    rdfs:label "Distribution"@en ,
+        "Distribuição"@pt-br ,
+        "Distribución"@es ;
+    skos:definition "A named line of releases, such as Daybreak or Nautilus, that applications take part in."@en ,
+        "Uma linha de releases com nome, como Daybreak ou Nautilus, da qual aplicações participam."@pt-br ,
+        "Una línea de releases con nombre, como Daybreak o Nautilus, en la que participan aplicaciones."@es .
+
+:Release rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity ;
+    dcterms:identifier "release" ;
+    rdfs:label "Release"@en ,
+        "Release"@pt-br ,
+        "Release"@es ;
+    skos:definition "The version an application has in a distribution."@en ,
+        "A versão que uma aplicação tem em uma distribuição."@pt-br ,
+        "La versión que una aplicación tiene en una distribución."@es .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:releaseOf rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Release ;
+    rdfs:range :Application ;
+    rdfs:label "Release of"@en ,
+        "Release de"@pt-br ,
+        "Release de"@es ;
+    skos:definition "Links a release to its application."@en ,
+        "Relaciona uma release à sua aplicação."@pt-br ,
+        "Relaciona una release con su aplicación."@es .
+
+:releasedIn rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Release ;
+    rdfs:range :Distribution ;
+    rdfs:label "Released in"@en ,
+        "Lançada em"@pt-br ,
+        "Publicada en"@es ;
+    skos:definition "Links a release to its distribution."@en ,
+        "Relaciona uma release à sua distribuição."@pt-br ,
+        "Relaciona una release con su distribución."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:ApplicationFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "application" ;
+    schema:name "Application"@en ,
+        "Aplicação"@pt-br ,
+        "Aplicación"@es ;
+    schema:alternateName "Applications"@en ;
+    schema:alternateName "Aplicações"@pt-br ;
+    schema:alternateName "Aplicaciones"@es ;
+    facade:isFacadeOf :Application ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :NameField ,
+        :DescriptionField ,
+        :DevelopmentRepositoryField ,
+        :ProductionRepositoryField ,
+        :UrlField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:DistributionFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "distribution" ;
+    schema:name "Distribution"@en ,
+        "Distribuição"@pt-br ,
+        "Distribución"@es ;
+    schema:alternateName "Distributions"@en ;
+    schema:alternateName "Distribuições"@pt-br ;
+    schema:alternateName "Distribuciones"@es ;
+    facade:isFacadeOf :Distribution ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :NameField ,
+        :DescriptionField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ReleaseFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "release" ;
+    schema:name "Release"@en ,
+        "Release"@pt-br ,
+        "Release"@es ;
+    schema:alternateName "Releases"@en ;
+    schema:alternateName "Releases"@pt-br ;
+    schema:alternateName "Releases"@es ;
+    facade:isFacadeOf :Release ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :VersionField ,
+        :ApplicationField ,
+        :DistributionField ,
+        :DescriptionField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ApplicationReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf :Application ;
+    facade:hasFacadeField :NameField .
+
+:DistributionReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf :Distribution ;
+    facade:hasFacadeField :NameField .
+
+#################################################################
+# Fields
+#################################################################
+
+:GlobalIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "global_id" ;
+    schema:name "Global ID"@en ,
+        "Identificador global"@pt-br ,
+        "Identificador global"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 0 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:UuidGenerator ;
+    facade:mapsToResource dcterms:identifier .
+
+:NameField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "name" ;
+    schema:name "Name"@en ,
+        "Nome"@pt-br ,
+        "Nombre"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:name .
+
+:DescriptionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
+    schema:identifier "description" ;
+    schema:name "Description"@en ,
+        "Descrição"@pt-br ,
+        "Descripción"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:description .
+
+:DevelopmentRepositoryField
+    rdf:type facade:FacadeField ;
+    schema:identifier "development_repository" ;
+    schema:name "Development repository"@en ,
+        "Repositório de desenvolvimento"@pt-br ,
+        "Repositorio de desarrollo"@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 2 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:codeRepository .
+
+:ProductionRepositoryField
+    rdf:type facade:FacadeField ;
+    schema:identifier "production_repository" ;
+    schema:name "Production repository"@en ,
+        "Repositório de produção"@pt-br ,
+        "Repositorio de producción"@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 3 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource :productionRepository .
+
+:UrlField
+    rdf:type facade:FacadeField ;
+    schema:identifier "url" ;
+    schema:name "Production address"@en ,
+        "Endereço em produção"@pt-br ,
+        "Dirección en producción"@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 4 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:url .
+
+:VersionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "version" ;
+    schema:name "Version"@en ,
+        "Versão"@pt-br ,
+        "Versión"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:softwareVersion .
+
+:ApplicationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "application" ;
+    schema:name "Application"@en ,
+        "Aplicação"@pt-br ,
+        "Aplicación"@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 2 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :ApplicationReferenceFacade ;
+    facade:mapsToResource :releaseOf .
+
+:DistributionField
+    rdf:type facade:FacadeField ;
+    schema:identifier "distribution" ;
+    schema:name "Distribution"@en ,
+        "Distribuição"@pt-br ,
+        "Distribución"@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 3 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :DistributionReferenceFacade ;
+    facade:mapsToResource :releasedIn .
+
+:productionRepository rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Application ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "Production repository"@en ,
+        "Repositório de produção"@pt-br ,
+        "Repositorio de producción"@es ;
+    skos:definition "The repository what is in production is built from."@en ,
+        "O repositório a partir do qual o que está em produção é construído."@pt-br ,
+        "El repositorio desde el que se construye lo que está en producción."@es .

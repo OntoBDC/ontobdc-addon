@@ -1,0 +1,7 @@
+{
+  "name": "@addon/org.ontobdc.finance",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "The Finance addon: the left menu tab of the accounts, bills, receivables, history and cost centers of a container."
+}

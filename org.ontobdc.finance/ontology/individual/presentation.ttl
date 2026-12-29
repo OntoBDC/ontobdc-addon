@@ -1,0 +1,103 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.finance/ontology/individual/presentation.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix feat: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix panel: <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.finance/ontology/individual/presentation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/ns.ttl> ,
+        <http://datacenter.app.br/ontology/tool/ontobdc/presentation/panel.ttl> ;
+    rdfs:label "Finance Presentation"@en ,
+        "Apresentação das Finanças"@pt-br ,
+        "Presentación de Finanzas"@es ;
+    dcterms:description
+        "The dock addon, panel, menu and groups of the Finance addon."@en ,
+        "O addon do dock, o painel, o menu e os grupos do addon de Finanças."@pt-br ,
+        "El addon del dock, el panel, el menú y los grupos del addon de Finanzas."@es .
+
+#################################################################
+# Dock addon
+#################################################################
+
+:org_ontobdc_financeAddon
+    rdf:type owl:NamedIndividual , feat:DockAddon ;
+    feat:addonIdentifier "org.ontobdc.finance" ;
+    rdfs:label "Finance"@en ,
+        "Finanças"@pt-br ,
+        "Finanzas"@es .
+
+#################################################################
+# Groups of the Finance panel
+#################################################################
+
+:FinanceAccountsGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "accounts" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "Accounts"@en ,
+        "Contas"@pt-br ,
+        "Cuentas"@es .
+
+:FinanceFixedGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "fixed" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "Fixed bills"@en ,
+        "Contas fixas"@pt-br ,
+        "Facturas fijas"@es .
+
+:FinanceVariableGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "variable" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "Variable & upcoming bills"@en ,
+        "Contas variáveis"@pt-br ,
+        "Cuentas variables"@es .
+
+:FinanceReceivablesGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "receivables" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "Expected receivables"@en ,
+        "Previsão de recebimentos"@pt-br ,
+        "Previsión de cobros"@es .
+
+:FinanceHistoryGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "history" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "History"@en ,
+        "Histórico"@pt-br ,
+        "Historial"@es .
+
+:FinanceCostCentersGroup
+    rdf:type owl:NamedIndividual , feat:FixedPanelGroup ;
+    feat:groupIdentifier "cost_centers" ;
+    feat:groupOf :FinancePanel ;
+    rdfs:label "Cost centers"@en ,
+        "Centros de custo"@pt-br ,
+        "Centros de costo"@es .
+
+#################################################################
+# Panels
+#################################################################
+
+# The activity-bar menu plugin/menu/finance.ts mounts this panel in #explorer-host.
+:FinancePanel
+    rdf:type owl:NamedIndividual , feat:SidebarView ;
+    feat:componentName "finance" ;
+    feat:menuIdentifier "finance" ;
+    feat:hostedIn panel:LeftPane ;
+    feat:providedBy :org_ontobdc_financeAddon ;
+    feat:hasGroup :FinanceAccountsGroup , :FinanceFixedGroup , :FinanceVariableGroup , :FinanceReceivablesGroup , :FinanceHistoryGroup , :FinanceCostCentersGroup ;
+    rdfs:label "Finance"@en ,
+        "Finanças"@pt-br ,
+        "Finanzas"@es ;
+    dcterms:description
+        "The accounts, fixed bills, variable bills, expected receivables, history and cost centers of the container, in the left pane."@en ,
+        "As contas, as contas fixas, as contas variáveis, a previsão de recebimentos, o histórico e os centros de custo do container, no painel esquerdo."@pt-br ,
+        "Las cuentas, las facturas fijas, las cuentas variables, la previsión de cobros, el historial y los centros de costo del contenedor, en el panel izquierdo."@es .

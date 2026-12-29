@@ -1,0 +1,67 @@
+@prefix : <https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/usage/interpretation.ttl#> .
+@prefix cmd: <http://datacenter.app.br/ontology/tool/ontobdc/core/commands.ttl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix usage: <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl#> .
+
+# The ways a person asks for the commands of the addon, read by the assistant when the addon is installed.
+
+<https://github.com/OntoBDC/ontobdc-addon/org.ontobdc.planner/ontology/usage/interpretation.ttl>
+    rdf:type owl:Ontology ;
+    owl:imports <http://datacenter.app.br/ontology/tool/ontobdc/usage/ns.ttl> ;
+    rdfs:label "Planner interpretations"@en ,
+        "Interpretações do Planner"@pt-BR ,
+        "Interpretaciones de Planner"@es-ES .
+
+:FreeTimeNextWeek
+    rdf:type usage:Interpretation ;
+    usage:forCommand cmd:Capability ;
+    usage:commandLine "ontobdc run --capability org.ontobdc.planner.plugin.capability.transformation.target.free_time_calculated --days 7" ;
+    rdfs:label "See the free time of the next 7 days"@en ,
+        "Ver o horário livre dos próximos 7 dias"@pt-BR ,
+        "Ver el horario libre de los próximos 7 días"@es-ES ;
+    usage:utterance "ver meu horário livre"@pt-BR ,
+        "calcular o horário livre"@pt-BR ,
+        "quando estou livre"@pt-BR ,
+        "horários disponíveis"@pt-BR ,
+        "que horas tenho livres esta semana"@pt-BR ,
+        "minha disponibilidade"@pt-BR ,
+        "mostrar os horários livres da agenda"@pt-BR ,
+        "horário livre dos próximos 7 dias"@pt-BR ,
+        "see my free time"@en ,
+        "calculate the free time"@en ,
+        "when am I free"@en ,
+        "available times"@en ,
+        "what hours am I free this week"@en ,
+        "my availability"@en ,
+        "show the free slots of the schedule"@en ,
+        "free time of the next 7 days"@en ,
+        "ver mi horario libre"@es-ES ,
+        "calcular el horario libre"@es-ES ,
+        "cuándo estoy libre"@es-ES ,
+        "horarios disponibles"@es-ES ,
+        "qué horas tengo libres esta semana"@es-ES ,
+        "mi disponibilidad"@es-ES ,
+        "mostrar los horarios libres de la agenda"@es-ES ,
+        "horario libre de los próximos 7 días"@es-ES .
+
+:FreeTimeOfDays
+    rdf:type usage:Interpretation ;
+    usage:forCommand cmd:Capability ;
+    usage:commandLine "ontobdc run --capability org.ontobdc.planner.plugin.capability.transformation.target.free_time_calculated --days {days}" ;
+    rdfs:label "See the free time of a number of days"@en ,
+        "Ver o horário livre de um número de dias"@pt-BR ,
+        "Ver el horario libre de un número de días"@es-ES ;
+    usage:utterance "horário livre dos próximos dias"@pt-BR ,
+        "calcular o horário livre de vários dias"@pt-BR ,
+        "disponibilidade de um número de dias"@pt-BR ,
+        "horário livre do mês"@pt-BR ,
+        "free time of the coming days"@en ,
+        "calculate the free time of several days"@en ,
+        "availability of a number of days"@en ,
+        "free time of the month"@en ,
+        "horario libre de los próximos días"@es-ES ,
+        "calcular el horario libre de varios días"@es-ES ,
+        "disponibilidad de un número de días"@es-ES ,
+        "horario libre del mes"@es-ES .
