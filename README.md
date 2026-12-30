@@ -25,6 +25,8 @@ An add-on tells the assistant how a person asks for its commands in `ontology/us
 
 The panel lists annotation types as `ontobdc annotate --list` returns them, one accordion section at a time. A check hides annotations that have `completed_at`. Sort is by title. The group menu creates an annotation of that type and exports the annotations the group is showing. An item opens on double click. Its menu can delete it, and can draw geometry when the source document has a renderer and the container is writable.
 
+The tab of an entity lists its related entities by type (dDock). For the annotations among them, `plugin/related/annotation.ts` draws the description, the source document and the geometry over that document.
+
 Document renderers in this add-on:
 
 - PDF (`.pdf`), every page stacked in one image (`pdfjs-dist`)
